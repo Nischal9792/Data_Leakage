@@ -1,40 +1,42 @@
-# Data Leakage Detection & Prevention System
+# Aegis: Data Leakage Detection & Governance System
 
-## Overview
-This industry-standard system detects potential data leakage in Machine Learning datasets before they enter the training pipeline. It features a **FastAPI** backend with a 4-layer detection engine and a **Next.js** frontend with a premium "Aegis" design for governance.
+Aegis is a production-grade environment designed to detect and prevent data leakage in Machine Learning pipelines. It combines a high-performance FastAPI engine with a premium Next.js governance dashboard.
+
+## Key Features
+
+- **Multi-Layer Detection**: 4-engine validation (Correlation, Temporal, Proxy, and Statistical Anomaly).
+- **Auto-Target Discovery**: Advanced scoring heuristic to automatically identify target variables.
+- **Smart ML Pipeline**: Automatic task detection (Regression vs Classification) and training.
+- **Governance Dashboard**: Full audit trails, policy management, and real-time alerts.
+- **Secure Access**: JWT-based authentication with bcrypt hashing.
 
 ## Project Structure
-- `backend/`: Core ML Engine (FastAPI, SQLAlchemy, Scikit-Learn)
-- `frontend/`: Dashboard & Reporting (Next.js, Tailwind CSS)
-- `data/`: Local storage for Raw, Clean, and Artifacts
 
-## Setup Instructions
+- `/backend`: FastAPI service, ML engines, and SQL database logic.
+- `/frontend`: Next.js 14 dashboard using Tailwind CSS and glassmorphism UI.
+- `/data`: Local warehouse for raw data, clean datasets, and model artifacts.
 
-### 1. Backend (ML Engine)
+## Quick Start
+
+### Backend Installation
 ```bash
 cd backend
-# Install dependencies
 pip install -r requirements.txt
-# Initialize Database (SQLite/Postgres)
 python init_db.py
-# Start the Server
 python main.py
 ```
-> The API will run at `http://localhost:8000`. Swagger Docs available at `http://localhost:8000/docs`.
+*API: [http://localhost:8000](http://localhost:8000) | Docs: [/docs](http://localhost:8000/docs)*
 
-### 2. Frontend (Dashboard)
+### Frontend Installation
 ```bash
 cd frontend
-# Install dependencies
 npm install
-# Start Development Server
 npm run dev
 ```
-> Access the Dashboard at `http://localhost:3000`.
+*Dashboard: [http://localhost:3000](http://localhost:3000)*
 
-## Features Implemented
-- **Leakage Detection**: Correlation, Temporal, Proxy, and Anomaly checks.
-- **Workflow Automation**: Automatically blocks 'leaky' datasets and logs alerts.
-- **Feature Engineering**: Automated imputation, scaling, and encoding.
-- **Governance**: Comprehensive Audit Logs and Policy Management UI.
-- **Security**: JWT Authentication and Admin-only modules.
+## Security Note
+For development, local authentication is handled via JWT. The initial admin account is created during the database initialization step (`init_db.py`). 
+
+> [!IMPORTANT]
+> Change default passwords and use environment variables for sensitive secrets before deploying to a production environment.
